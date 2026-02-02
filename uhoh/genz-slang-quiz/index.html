@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gen Z 101 - Learn the Lingo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="floating-sticker sticker-1">NO CAP</div>
+            <div class="floating-sticker sticker-2">SLAY</div>
+            <div class="floating-sticker sticker-3">FR FR</div>
+
+            <div class="mascot-container large">
+                <div class="mascot">
+                    <div class="mascot-face">^_^</div>
+                    <div class="mascot-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="title">GEN Z 101</h1>
+            <p class="subtitle">Learn the Lingo, No Cap</p>
+
+            <button class="btn-primary" onclick="startQuiz()">
+                START VIBING
+            </button>
+
+            <div class="decorative-elements">
+                <div class="pixel-heart">♥</div>
+                <div class="pixel-star">★</div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="header">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="lives" id="lives">
+                    <span class="heart">♥</span>
+                    <span class="heart">♥</span>
+                    <span class="heart">♥</span>
+                </div>
+            </div>
+
+            <div class="floating-sticker sticker-quiz-1" id="sticker-1">NO CAP</div>
+            <div class="floating-sticker sticker-quiz-2" id="sticker-2">✦</div>
+
+            <div class="mascot-container">
+                <div class="mascot" id="quiz-mascot">
+                    <div class="mascot-face" id="mascot-face">^_^</div>
+                    <div class="mascot-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-bubble">
+                <h2 class="question-title" id="question-title">IDENTIFY THE CORRECT TRANSLATION FOR "<span id="slang-word">RIZZ</span>"</h2>
+                <p class="question-subtitle" id="question-subtitle">Gen Z 101 • Unit <span id="unit-number">1</span></p>
+            </div>
+
+            <div class="options-container" id="options-container">
+                <!-- Options will be inserted here -->
+            </div>
+
+            <button class="btn-check" id="check-btn" onclick="checkAnswer()" disabled>
+                CHECK VIBES
+            </button>
+        </div>
+
+        <!-- Feedback Modal -->
+        <div id="feedback-modal" class="modal">
+            <div class="modal-content" id="modal-content">
+                <div class="modal-icon" id="modal-icon">✓</div>
+                <h3 id="modal-title">SLAY!</h3>
+                <p id="modal-message">You got it right!</p>
+                <button class="btn-continue" onclick="nextQuestion()">CONTINUE</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="confetti-container" id="confetti-container"></div>
+
+            <div class="results-content">
+                <div class="mascot-container large">
+                    <div class="mascot celebrating" id="results-mascot">
+                        <div class="mascot-face" id="results-face">^o^</div>
+                        <div class="mascot-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="results-title" id="results-title">YOU ATE THAT!</h1>
+                <p class="results-subtitle" id="results-subtitle">No crumbs left behind</p>
+
+                <div class="score-card">
+                    <div class="score-circle" id="score-circle">
+                        <span class="score-number" id="score-number">0</span>
+                        <span class="score-total">/10</span>
+                    </div>
+                    <p class="score-label">QUESTIONS RIGHT</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="streak-stat">0</span>
+                        <span class="stat-label">Best Streak</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">♥</span>
+                        <span class="stat-value" id="lives-stat">3</span>
+                        <span class="stat-label">Lives Left</span>
+                    </div>
+                </div>
+
+                <div class="badge-container" id="badge-container">
+                    <!-- Badges will be added here -->
+                </div>
+
+                <button class="btn-primary" onclick="restartQuiz()">
+                    RUN IT BACK
+                </button>
+
+                <button class="btn-secondary" onclick="shareResults()">
+                    SHARE THE SLAY
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
